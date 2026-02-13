@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <title>Chatbot</title>
+    <link rel="stylesheet" th:href="@{/css/style.css}">
+</head>
+<body>
+
+<div class="chat-container">
+
+    <div class="chat-header">
+        🤖 AI Chatbot
+        <button id="darkToggle" class="dark-btn">🌙</button>
+    </div>
+
+    <div class="chat-body" id="chatBody">
+
+        <div th:each="chat : ${chats}" class="chat-pair">
+
+            <!-- USER MESSAGE -->
+            <div class="msg user-msg">
+                <span th:text="${chat.userMessage}"></span>
+
+                <div class="timestamp"
+                     th:text="${#temporals.format(chat.timestamp,'hh:mm a')}"></div>
+
+                <!-- DELETE ONLY FOR OWNER -->
+                <div class="menu"
+                     th:if="${chat.user.email == #authentication.name}">
+                    <span class="dots">⋮</span>
+                    <div class="dropdown">
+                        <button class="delete-btn"
+                                th:attr="data-id=${chat.id}">
+                            Delete
+                        </button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- BOT MESSAGE -->
+            <div class="msg bot-msg">
+                <span th:text="${chat.botReply}"></span>
+                <div class="timestamp"
+                     th:text="${#temporals.format(chat.timestamp,'hh:mm a')}"></div>
+            </div>
+
+        </div>
+
+    </div>
+
+    <form class="chat-footer" th:action="@{/chat}" method="post">
+        <input type="text" name="message" placeholder="Type a message..." required>
+        <button type="submit">Send</button>
+    </form>
+
+</div>
+
+<script th:src="@{/js/chat.js}"></script>
+</body>
+</html>
